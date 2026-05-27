@@ -32,7 +32,7 @@ function NameTagCard() {
         {/* Header brand */}
         <div className="flex items-center justify-between px-5 pt-4 pb-2">
           <span className="font-mono text-xs text-accent tracking-widest uppercase">
-            ID Card
+            ID Cards
           </span>
           <span className="font-mono text-[10px] text-subtle">#SWE-2025</span>
         </div>
