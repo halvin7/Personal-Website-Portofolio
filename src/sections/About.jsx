@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
-import FadeIn from "../components/FadeIn";
-import SectionHeader from "../components/SectionHeader";
-import { User, Target, Code2, Zap, Users, Brain, Camera } from "lucide-react";
+import SectionHeader from "@components/SectionHeader";
+import { User, Target, Code2, Zap, Users, Brain } from "lucide-react";
+import { techStack } from "../data";
 
 const traits = [
   { icon: Target, label: "Problem Solver" },
@@ -12,16 +12,45 @@ const traits = [
   { icon: User, label: "Self-Driven" },
 ];
 
+function TechIcon({ icon, color, name }) {
+  const url = `https://cdn.simpleicons.org/${icon}`;
+
+  return (
+    <img
+      src={url}
+      alt={name}
+      title={name}
+      width={28}
+      height={28}
+      style={{ filter: `drop-shadow(0 0 6px ${color}55)` }}
+      onError={(e) => {
+        e.currentTarget.style.display = "none";
+        e.currentTarget.nextSibling.style.display = "flex";
+      }}
+    />
+  );
+}
+
 /* ── Animated Name-Tag / ID Card ── */
 function NameTagCard() {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30, rotateX: -15 }}
       whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -6, rotateY: 3, rotateX: 3 }}
-      style={{ transformStyle: "preserve-3d", perspective: 1000 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.8,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      whileHover={{
+        y: -6,
+        rotateY: 3,
+        rotateX: 3,
+      }}
+      style={{
+        transformStyle: "preserve-3d",
+        perspective: 1000,
+      }}
       className="relative w-full max-w-xs mx-auto"
     >
       {/* Card body */}
@@ -34,6 +63,7 @@ function NameTagCard() {
           <span className="font-mono text-xs text-accent tracking-widest uppercase">
             ID Card
           </span>
+
           <span className="font-mono text-[10px] text-subtle">#SWE-2025</span>
         </div>
 
@@ -56,7 +86,6 @@ function NameTagCard() {
               }}
               className="w-28 h-28 rounded-2xl overflow-hidden border-2 border-accent/30 bg-surface relative"
             >
-              {/* Placeholder — replace src with your photo */}
               <img
                 src="/src/assets/photo/foto.JPG"
                 alt="Halvin Wijaya Sutanto"
@@ -65,21 +94,15 @@ function NameTagCard() {
                   e.currentTarget.style.display = "none";
                 }}
               />
-              {/* Fallback when no photo */}
-              {/* <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-accent-muted to-surface">
-                <Camera size={22} className="text-accent mb-1.5" />
-                <p className="text-[9px] font-mono text-accent text-center leading-tight px-2">
-                  Add photo.jpg
-                  <br />
-                  to /public
-                </p>
-              </div> */}
             </motion.div>
 
             {/* Online dot */}
             <motion.div
               animate={{ scale: [1, 1.3, 1] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+              }}
               className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-green-500 border-2 border-card"
             />
           </div>
@@ -90,9 +113,11 @@ function NameTagCard() {
           <h3 className="font-display font-bold text-lg text-text leading-tight">
             Halvin Wijaya Sutanto
           </h3>
+
           <p className="text-accent text-xs font-mono mt-1">
             Software Engineer
           </p>
+
           <p className="text-muted text-xs font-body mt-0.5">
             Jakarta, Indonesia 🇮🇩
           </p>
@@ -137,144 +162,177 @@ function NameTagCard() {
 
 export default function About() {
   return (
-    <section id="about" className="py-28">
+    <section id="about" className="scroll-mt-24 py-24">
       <div className="max-w-7xl mx-auto px-6">
-        <FadeIn>
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: 0.6,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
           <SectionHeader icon={<User size={22} />} title="About Me" />
-        </FadeIn>
+        </motion.div>
 
         <div className="grid lg:grid-cols-[1fr_auto_1fr] gap-12 items-start">
           {/* ── LEFT: Bio card ── */}
-          <FadeIn delay={0.1}>
-            <div className="bg-card border border-border rounded-2xl p-8 h-full space-y-6">
-              <div>
-                <h3 className="font-display font-bold text-xl text-text mb-3">
-                  Who I Am
-                </h3>
-                <p className="text-text/75 font-body text-sm leading-relaxed mb-3">
-                  Dynamic IT professional with hands-on experience in full-stack
-                  development, application support, and business process
-                  optimization. I thrive on gathering requirements,
-                  troubleshooting complex systems, and collaborating with
-                  cross-functional teams.
-                </p>
-                <p className="text-muted font-body text-sm leading-relaxed">
-                  Proficient in full-stack development and .NET. Proven ability
-                  to analyze complex problems, document technical processes, and
-                  drive system enhancements that align with business goals.
-                </p>
-              </div>
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="bg-card border border-border rounded-2xl p-8 h-full space-y-6"
+          >
+            <div>
+              <h3 className="font-display font-bold text-xl text-text mb-3">
+                Who I Am
+              </h3>
 
-              {/* Traits grid */}
-              <div className="grid grid-cols-2 gap-2.5 pt-2">
-                {traits.map(({ icon: Icon, label }) => (
-                  <div
-                    key={label}
-                    className="flex items-center gap-2.5 bg-surface border border-border rounded-xl px-3 py-2.5 group hover:border-accent/30 transition-colors"
-                  >
-                    <Icon size={13} className="text-accent shrink-0" />
-                    <span className="text-xs font-body text-text/65 group-hover:text-text/90 transition-colors">
-                      {label}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <p className="text-text/75 font-body text-sm leading-relaxed mb-3">
+                Dynamic IT professional with hands-on experience in full-stack
+                development, application support, and business process
+                optimization. I thrive on gathering requirements,
+                troubleshooting complex systems, and collaborating with
+                cross-functional teams.
+              </p>
 
-              <div className="flex flex-wrap gap-2 pt-2">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-accent hover:bg-accent-hover text-white text-xs font-display font-medium rounded-lg transition-all glow-accent"
-                >
-                  Let's Connect →
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/halvin-wijaya-sutanto/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 border border-border hover:border-accent/40 text-muted hover:text-text text-xs font-display font-medium rounded-lg transition-all"
-                >
-                  LinkedIn ↗
-                </a>
-              </div>
+              <p className="text-muted font-body text-sm leading-relaxed">
+                Proficient in full-stack development and .NET. Proven ability to
+                analyze complex problems, document technical processes, and
+                drive system enhancements that align with business goals.
+              </p>
             </div>
-          </FadeIn>
+
+            {/* Traits grid */}
+            <div className="grid grid-cols-2 gap-2.5 pt-2">
+              {traits.map(({ icon: Icon, label }, i) => (
+                <motion.div
+                  key={label}
+                  initial={{
+                    opacity: 0,
+                    y: 15,
+                    scale: 0.95,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                  }}
+                  viewport={{
+                    once: true,
+                  }}
+                  transition={{
+                    delay: 0.2 + i * 0.08,
+                    duration: 0.4,
+                    ease: "easeOut",
+                  }}
+                  whileHover={{
+                    y: -3,
+                  }}
+                  className="flex items-center gap-2.5 bg-surface border border-border rounded-xl px-3 py-2.5 group hover:border-accent/30 transition-colors"
+                >
+                  <Icon size={13} className="text-accent shrink-0" />
+
+                  <span className="text-xs font-body text-text/65 group-hover:text-text/90 transition-colors">
+                    {label}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
 
           {/* ── CENTER: Name-tag card ── */}
           <div className="flex items-center justify-center py-4">
             <NameTagCard />
           </div>
 
-          {/* ── RIGHT: Languages + soft/hard skills card ── */}
-          <FadeIn delay={0.2} direction="left">
-            <div className="bg-card border border-border rounded-2xl p-8 h-full space-y-6">
-              <div>
-                <p className="text-xs font-mono text-muted mb-3 uppercase tracking-wider">
-                  Languages
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {["English", "Indonesian", "Mandarin (Tiociu)"].map(
-                    (lang) => (
-                      <span
-                        key={lang}
-                        className="px-3 py-1 bg-accent-muted border border-accent/20 rounded-full text-xs text-accent font-body"
-                      >
-                        {lang}
-                      </span>
-                    ),
-                  )}
-                </div>
-              </div>
+          {/* ── RIGHT: Tech Stack card ── */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.2,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="bg-card border border-border rounded-2xl p-8 h-full space-y-6"
+          >
+            <p className="text-xs font-mono text-muted uppercase tracking-wider flex items-center gap-2">
+              <Code2 size={13} className="text-accent" />
+              Tech Stack
+            </p>
 
-              <div>
-                <p className="text-xs font-mono text-muted mb-3 uppercase tracking-wider">
-                  Soft Skills
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    "Leadership",
-                    "Teamwork",
-                    "Communication",
-                    "Analytical",
-                    "Project Management",
-                    "Time Management",
-                    "Problem Solving",
-                    "Critical Thinking",
-                  ].map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 bg-surface border border-border rounded-lg text-xs font-body text-muted"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            <div className="grid grid-cols-3 gap-3">
+              {techStack.map((tech, i) => (
+                <motion.div
+                  key={tech.name}
+                  initial={{
+                    opacity: 0,
+                    scale: 0.7,
+                    y: 20,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    scale: 1,
+                    y: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                  }}
+                  transition={{
+                    delay: i * 0.04,
+                    duration: 0.5,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{
+                    y: -6,
+                    scale: 1.08,
+                  }}
+                  className="group relative flex flex-col items-center gap-2 p-3 bg-surface border border-border hover:border-current rounded-2xl cursor-default transition-colors"
+                >
+                  <div className="relative w-8 h-8 flex items-center justify-center">
+                    <TechIcon
+                      icon={tech.icon}
+                      color={tech.color}
+                      name={tech.name}
+                    />
 
-              <div>
-                <p className="text-xs font-mono text-muted mb-3 uppercase tracking-wider">
-                  Technical Skills
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    "Full Stack Development",
-                    "DBMS & Querying",
-                    "Technical Support",
-                    "SDLC",
-                    "Prompt Engineering",
-                    "REST API",
-                    "WPF Development",
-                  ].map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 bg-surface border border-border rounded-lg text-xs font-body text-muted"
+                    {/* Fallback initials */}
+                    <div
+                      className="w-8 h-8 rounded-lg items-center justify-center text-[10px] font-bold font-mono hidden"
+                      style={{
+                        backgroundColor: tech.color + "22",
+                        color: tech.color,
+                        border: `1px solid ${tech.color}44`,
+                      }}
                     >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                      {tech.name.slice(0, 2).toUpperCase()}
+                    </div>
+                  </div>
+
+                  <span className="text-[11px] font-body font-medium text-muted group-hover:text-text transition-colors text-center leading-tight">
+                    {tech.name}
+                  </span>
+
+                  {/* Glow on hover */}
+                  <motion.div
+                    className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity"
+                    style={{
+                      background: `radial-gradient(circle at 50% 50%, ${tech.color}0a, transparent 70%)`,
+                    }}
+                  />
+                </motion.div>
+              ))}
             </div>
-          </FadeIn>
+          </motion.div>
         </div>
       </div>
     </section>

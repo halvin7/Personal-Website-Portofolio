@@ -1,32 +1,29 @@
-import { motion } from 'motion/react'
-import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import { motion } from "motion/react";
 
-export default function FadeIn({ children, delay = 0, className = '', direction = 'up' }) {
-  const { ref, isInView } = useScrollAnimation()
-
-  const variants = {
-    hidden: {
-      opacity: 0,
-      y: direction === 'up' ? 30 : direction === 'down' ? -30 : 0,
-      x: direction === 'left' ? 30 : direction === 'right' ? -30 : 0,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      x: 0,
-    },
-  }
-
+export default function FadeIn({ children, delay = 0, duration = 0.6 }) {
   return (
     <motion.div
-      ref={ref}
-      variants={variants}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
+      initial={{
+        opacity: 0,
+        y: 30,
+        filter: "blur(6px)",
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+      }}
+      viewport={{
+        once: true,
+        amount: 0.2,
+      }}
+      transition={{
+        duration,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
       {children}
     </motion.div>
-  )
+  );
 }

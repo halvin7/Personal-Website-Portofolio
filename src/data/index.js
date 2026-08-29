@@ -1,24 +1,25 @@
-import logoLG from "/src/assets/logo/logoLG.png";
-import logoAG from "/src/assets/logo/logoAG.png";
-import logoMT from "/src/assets/logo/logoMT.png";
+import logoLG from "@assets/logo/logoLG.png";
+import logoAG from "@assets/logo/logoAG.png";
+import logoMT from "@assets/logo/logoMT.png";
+import {
+  UserRound,
+  GraduationCap,
+  BriefcaseBusiness,
+  FolderGit2,
+  BadgeCheck,
+  Mail,
+} from "lucide-react";
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Education", href: "#education" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Tech Stack", href: "#tech-stack" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "#about", icon: UserRound },
+  { label: "Education", href: "#education", icon: GraduationCap },
+  { label: "Experience", href: "#experience", icon: BriefcaseBusiness },
+  { label: "Projects", href: "#projects", icon: FolderGit2 },
+  { label: "Certifications", href: "#certifications", icon: BadgeCheck },
+  { label: "Contact", href: "#contact", icon: Mail },
 ];
 
-export const stats = [
-  { value: "3+", label: "Years Experience" },
-  { value: "10+", label: "Projects Delivered" },
-  { value: "15+", label: "Technologies" },
-  { value: "3.66", label: "GPA / 4.00" },
-];
-
+const gpa = 3.66;
 export const experiences = [
   {
     id: 1,
@@ -29,7 +30,8 @@ export const experiences = [
     period: "Apr 2025 – Present",
     location: "Central Jakarta, ID",
     logo: logoLG,
-
+    img: "/src/assets/photo/workLG.png",
+    startDate: "2025-04", // ← YYYY-MM
     bullets: [
       "Developed back-end logic rules using BizActor, C#, and Java for smart factory systems.",
       "Developed MES for Electrode, Assembly, Formation, and Pack at PT. HLI Green Power (EV Battery).",
@@ -48,6 +50,8 @@ export const experiences = [
     period: "Dec 2023 – Dec 2024",
     location: "South Jakarta, ID",
     logo: logoAG,
+    img: "/src/assets/photo/workAG.png",
+    startDate: "2023-12", // ← YYYY-MM
     bullets: [
       "Managed and resolved issues on the Permata Bank HR Millennium application.",
       "Collaborated with cross-functional IT teams to improve system performance and resolve incidents.",
@@ -64,6 +68,8 @@ export const experiences = [
     period: "Aug 2022 – Aug 2023",
     location: "Jababeka Industrial Estate, ID",
     logo: logoMT,
+    img: "/src/assets/photo/workMT.png",
+    startDate: "2022-08", // ← YYYY-MM
     bullets: [
       "Developed automation systems for cost engineering workflows using VBA macros.",
       "Built a platform system to organize work processes using VB.NET and ASP.NET MVC.",
@@ -192,4 +198,34 @@ export const techStack = [
   { name: "GitHub", color: "#ffffff", icon: "github" },
   { name: "Power BI", color: "#f2c811", icon: "powerbi" },
   { name: "Vite", color: "#646cff", icon: "vite" },
+];
+
+// Pick the earliest startDate from all experiences
+const earliestStart = experiences
+  .map((e) => new Date(e.startDate + "-01"))
+  .reduce((earliest, date) => (date < earliest ? date : earliest));
+
+const now = new Date();
+const totalMonths =
+  (now.getFullYear() - earliestStart.getFullYear()) * 12 +
+  (now.getMonth() - earliestStart.getMonth());
+const yearsExperience = Math.floor(totalMonths / 12);
+
+export const stats = [
+  {
+    value: `${yearsExperience}+`,
+    label: "Years Experience",
+  },
+  {
+    value: `${projects.length}+`,
+    label: "Projects Delivered",
+  },
+  {
+    value: `${techStack.length}+`,
+    label: "Technologies",
+  },
+  {
+    value: gpa.toFixed(2),
+    label: "GPA / 4.00",
+  },
 ];
