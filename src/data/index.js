@@ -1,6 +1,7 @@
 import logoLG from "@assets/logo/logoLG.png";
 import logoAG from "@assets/logo/logoAG.png";
 import logoMT from "@assets/logo/logoMT.png";
+import logoRevoU from "@assets/logo/logoRevoU.png";
 import {
   UserRound,
   GraduationCap,
@@ -148,7 +149,7 @@ export const certifications = [
     name: "Junior Mobile Programmer Training",
     org: "Vocational School Graduate Academy",
     year: "2022",
-    logo: "MOB",
+    logo: logoRevoU,
     color: "#4CAF50",
     bg: "#001a00",
   },
@@ -157,7 +158,7 @@ export const certifications = [
     name: "Software Engineering Course",
     org: "RevoU",
     year: "2023",
-    logo: "SWE",
+    logo: logoRevoU,
     color: "#FF6B35",
     bg: "#1a0900",
   },
@@ -166,7 +167,7 @@ export const certifications = [
     name: "Product Management Course",
     org: "RevoU",
     year: "2023",
-    logo: "PM",
+    logo: logoRevoU,
     color: "#9C27B0",
     bg: "#0d001a",
   },
@@ -175,7 +176,7 @@ export const certifications = [
     name: "Data Analytics Course",
     org: "RevoU",
     year: "2023",
-    logo: "DA",
+    logo: logoRevoU,
     color: "#2196F3",
     bg: "#00091a",
   },

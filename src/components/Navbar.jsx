@@ -133,9 +133,7 @@ export default function Navbar() {
           </span>
         </button>
 
-        {/* =====================================
-            Desktop Navigation
-        ===================================== */}
+        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => {
             const Icon = link.icon;
@@ -177,21 +175,16 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* =====================================
-            CTA
-        ===================================== */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* <div className="hidden md:flex items-center gap-3">
           <button
             onClick={() => handleNavClick("#contact")}
             className="px-4 py-2 bg-accent hover:bg-accent-hover text-white text-sm font-display font-medium rounded-md transition-colors glow-accent"
           >
             Download My CV
           </button>
-        </div>
+        </div> */}
 
-        {/* =====================================
-            Mobile Menu Toggle
-        ===================================== */}
+        {/* Mobile Menu Toggle */}
         <button
           className="md:hidden text-muted hover:text-text transition-colors"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -201,9 +194,8 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* =======================================
-          Mobile Menu
-      ======================================= */}
+      {/* Mobile Menu */}
+
       <AnimatePresence>
         {menuOpen && (
           <motion.div
